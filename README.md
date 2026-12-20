@@ -5,7 +5,7 @@
 
 > **学生实验项目**：最早只是想自己做出来，看看上线会是什么样。没有商业目标，网站跑在 1 个月 0 元的试用机上。
 
-在线浏览版（GitHub Pages）：https://longyvyuan9103-lab.github.io/longyvyuan9103-lab/
+主页正式地址（GitHub Pages）：https://longyvyuan9103-lab.github.io/
 
 ---
 
