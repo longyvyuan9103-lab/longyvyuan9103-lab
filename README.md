@@ -3,6 +3,8 @@
 **西南民族大学 · 计算机与人工智能学院 · 2024 级计算机类**
 把 AI 组织成一支有分工、有边界、有复核的队伍 —— 从模糊想法到真的部署上线。
 
+> **学生实验项目**：最早只是想自己做出来，看看上线会是什么样。没有商业目标，网站跑在 1 个月 0 元的试用机上。
+
 ---
 
 ## 30 秒认识我
@@ -27,7 +29,7 @@
 | 项目 | 说明 |
 |---|---|
 | **[ApexRadioMobile](https://github.com/longyvyuan9103-lab/ApexRadioMobile)** | F1 数据 App（Flutter / Dart 3.14）：赛程、成绩、车手档案、围场新闻，离线可查历年赛季数据 |
-| **[围场内外 官网](http://43.136.35.84/)** | F1 独立品牌站（JSP + Servlet + JDBC + MySQL + Tomcat 9），已部署云主机并逐条通过上线自检（1 个月试用机，无 HTTPS） |
+| **[围场内外 官网](http://43.136.35.84/)** | F1 独立品牌站（JSP + Servlet + JDBC + MySQL + Tomcat 9），已部署云主机并逐条通过上线自检（1 个月试用机，无 HTTPS）——课程学生实验项目，实际全部由我一人完成 |
 | **[ai-delivery-playbook](https://github.com/longyvyuan9103-lab/ai-delivery-playbook)** | 前两者的方法论沉淀：多代理协作规则、决策记录模板、证据化验收清单 |
 
 ### ApexRadioMobile · 关键数字
