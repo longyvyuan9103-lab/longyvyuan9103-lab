@@ -51,6 +51,8 @@
 
 `AGENTS.md` 是这个项目最核心的资产（13 KB）。里面定义了 7 个角色：**5 个固定主力**（主工程负责人、临时研究与技术咨询、授权范围内的辅助开发、高价值第二意见、独立审查与任务规划）**加 2 个临时外部顾问**（视觉与产品设计、非正式创意），背后是 Kimi、GPT 系、DeepSeek、Claude、Gemini、Grok 六家模型。
 
+这里要说清楚一件事：**这不是全自动的 Agent 编排**。规则是我定的、任务是我拆的、进度是我推进的、结果是我判断的；模型之间不会自动对话，也不会自己往下传任务。多模型的价值是**让不同角色互相挑错**——写实现的人不能自己拍板，审查的人不参与实现。
+
 比分工更重要的是**授权流程**。辅助开发拿到的是九步流程：
 
 > 任务授权 → 基线检查 → 独立隔离（Worktree）→ 受限实现 → 交付证据 → 差异审查 → 冲突处理 → 主责集成并重测 → 状态更新
@@ -86,25 +88,83 @@ D-003 里那句话我原样抄在这里：**自审和独立审查均不能替代
 | Release 包 | 106,375,128 字节，正式签名 `CN=Apex Radio`，Pixel_10（Android 16 / API 36）模拟器安装与启动冒烟通过 |
 | 许可证 | MIT |
 
-线上地址（真在跑，可以直接点）：**http://43.136.35.84/wcnw/**
+线上地址（真在跑，可以直接点）：**http://43.136.35.84/**
 
-![赛季与新闻首页](https://raw.githubusercontent.com/longyvyuan9103-lab/ApexRadioMobile/main/docs/screenshots/01-home.png)
+![官网首页](https://raw.githubusercontent.com/longyvyuan9103-lab/ApexRadioMobile/main/docs/screenshots/site/07-site-home.png)
 
-*图 1：赛季与新闻首页*
-![车手 standings](https://raw.githubusercontent.com/longyvyuan9103-lab/ApexRadioMobile/main/docs/screenshots/03-driver-standings.png)
+*图 1：官网上线后的首页（真实部署态截图）*
 
-*图 2：车手 standings*
+![官网积分榜](https://raw.githubusercontent.com/longyvyuan9103-lab/ApexRadioMobile/main/docs/screenshots/site/08-site-standings.png)
+
+*图 2：官网积分榜页——数据来自 Jolpica / Ergast 开源接口*
+
+![官网新闻页](https://raw.githubusercontent.com/longyvyuan9103-lab/ApexRadioMobile/main/docs/screenshots/site/09-site-news.png)
+
+*图 3：官网新闻页——外部快讯由人工校译或机器翻译，逐条标注来源*
+
+App 侧（模拟器截图）：
+
+![App 首页](https://raw.githubusercontent.com/longyvyuan9103-lab/ApexRadioMobile/main/docs/screenshots/01-home.png)
+
+*图 4：App 首页*
+
 ![历年赛季（本地 F1DB，断网可查）](https://raw.githubusercontent.com/longyvyuan9103-lab/ApexRadioMobile/main/docs/screenshots/05-archive-f1db.png)
 
-*图 3：历年赛季（本地 F1DB，断网可查）*
-
-![新闻详情（英文全文 + 逐段中文翻译）](https://raw.githubusercontent.com/longyvyuan9103-lab/ApexRadioMobile/main/docs/screenshots/04-news-article.png)
-
-*图 4：新闻详情（英文全文 + 逐段中文翻译）*
+*图 5：历年赛季（本地 F1DB，断网可查）*
 
 这五件套最大的好处不是快，是**任何结论都能追溯到证据**：改了什么、为什么改、谁验证的、测没测过，都能指回一个文件。
 
-## 四、诚实的边界
+## 四、交付不是"做完"，是做完之后还要再返工
+
+上面这些数字，是"第一次做出来"就有的。但真正花时间的是后面那段：**把它上线，然后按上线后的样子重新改。**
+
+
+
+### 上线当天，冒出 9 个本地测不出来的缺陷
+
+网站部署到腾讯云之后，我按 17 条自检清单逐条验。清单里有 9 条在本地环境全部通过，上了公网才暴露问题。最要命的三个：
+
+- **8080 端口监听在 0.0.0.0**，公网可以绕过 Nginx 直连 Tomcat——那样第二道限流和强制 CSP 全部形同虚设。根因是部署脚本用"整文件是否含 address=" 判断是否已绑本机，而 Tomcat 默认的 AJP Connector 本来就带 `address="::1"`，判断逻辑把无关行也匹配上了。
+- **只导了数据库，没搬素材文件**。库里 258 条素材记录，服务器上一个文件都没有，前台图片和 `/media?id=N` 全部 404。
+- **应用库口令在一次命令输出里被打印出来**。这条当天就处理了：立刻轮换 MySQL 账号口令和 `/etc/default`，并验证旧口令确实失效。
+
+这 9 个缺陷**全在配置与数据层，WAR 一行未改**。所以它们不是"模型写错了"，是"我没在真环境里验过"。这个区别很重要——它告诉我哪些是代码问题，哪些是我的验收方法有缺口。
+
+### 找毛病：把自己当用户，从头挑一遍
+
+上线后我又按真实用户路径走了一轮，又改出来 6 处。其中两处特别典型：
+
+- **页脚直接印着学号和姓名**。这一处改成了"查看开发者信息"入口 + 弹窗。代价是 WAR 要重新构建、三个提交包和封存包全得重打。
+- **下载链接漏了上下文路径**，直接 404。下载按钮还分了未登录 / 已登录两种状态——未登录显示"登录后下载"，登录后点开才展开二维码和直接下载两条路径。中间还修掉一个自己写的 CSS 覆盖了浏览器 `details` 默认隐藏规则、导致二维码一直外露的缺陷。
+
+改版前后一共重打了 6 次 WAR，每次都有新的 SHA-256 可以核验。
+
+### 页面优化：把"能用"改成"像样"
+
+2026-12-18 我对官网页面做了一次系统体检，靠渲染真实 HTML + 视觉模型双证，列出 8 个问题。最刺眼的三个：
+
+- 首页渲染结果里 `team-logo` 出现 **0 次**——11 个官方队徽明明在库里、也挂了 `teams.logo_media_id`，一个都没进版面。
+- 指标数字**重复了 3 轮**："23 站"在首页出现 5 次，"11 支""22 名"各 3 次。
+- 首屏右侧那块毛玻璃面板，视觉模型直接点名这是"AI 味模板组件"——悬浮毛玻璃 HUD 小标签里塞假数据。
+
+改版的核心决策是**把车队官方色从"数据"变成"版面主色"**：全站深场底压到 `#0E1114`，唯一系统强调色用 F1 官方红 `#E10600`，11 支车队的队色作为内容色上墙。后端零改动——Servlet、DAO、Service、SQL、表结构、路由、认证全部不动，改动只在 JSP 模板层 + CSS + 素材入库。
+
+顺带一个跨项目的活：App 和网站原本一个主色是青 `#35D6CE`、一个是青 `#3DDBD2`，两边必须统一。改色成本实测过——主色/次色引用共 22 处，分布在 3 个文件，换成 F1 官方红后 `test/f1_features_test.dart:18` 那条硬编码断言立刻红了，改成引用单一真相源 `ApexColors.primary`，重跑 356 个用例全通过。
+
+### 最后是上线：只有试用，但它是真在跑的
+
+网站现在跑在一台腾讯云 CVM 上（2 核 2G、Ubuntu 22.04、Tomcat 9 + MySQL 8 + Nginx），公网入口 `http://43.136.35.84/`，访问实测返回 200。
+
+**但这是 1 个月 0 元的试用机，不是正式上线**，这点必须说清楚：
+
+- **没有域名、没有 HTTPS**。腾讯云要求包月 ≥ 3 个月才办得下 ICP 备案，试用机办不了，所以这次只能走明文 HTTP。HSTS、Cookie 的 Secure 标记、http 跳 https，全部延后到域名 + 证书到位。
+- **单机 2G 内存**，限流和登录失败计数都存在单个 JVM 内存里，重启就清零；要做水平扩展得先把这些状态外置到 Redis。
+- **MySQL root 不给口令**，只走本机 socket；SSH 只认密钥、禁 root 登录、sudo 要口令；四个口令统一存进 Windows 凭据管理器，磁盘上不留明文。
+- 素材和图片的授权做了台账，逐张登记来源与许可——F1 官方车队页 / 官方媒体服务的素材、以及 Wikimedia Commons 的开放授权图，各归各的。
+
+这些不是"待办事项"，是**上线那一刻的真实状态**。试用机上的站点已经对外可访问，但没人把它当生产环境用——包括我自己。
+
+## 五、诚实的边界
 
 这几条我在仓库 README 里写了，也在这篇文章里写：
 
@@ -115,7 +175,9 @@ D-003 里那句话我原样抄在这里：**自审和独立审查均不能替代
 - 这个项目没让我变成工程师，它让我变成了**能让 AI 出活的人**。但技术深聊的时候，我确实会被问倒。
 - 中途最难的其实不是技术，是**接受自己不需要懂每一行**。
 
-## 五、给同样想用 AI 做项目的人
+**关于这篇文章本身**：正文由 AI 协助撰写，事实、数字与结论由我逐条核对后才发出（核对表放在仓库里，欢迎指错）。
+
+## 六、给同样想用 AI 做项目的人
 
 1. **先想清楚要什么，再让模型定规则。** 顺序反了，模型就会替你做产品决策。
 2. **规则要写成文件，不要留在聊天里。** 聊天记录一压缩就失忆，文件不会。
@@ -129,7 +191,7 @@ https://github.com/longyvyuan9103-lab/ai-delivery-playbook
 ## 结尾
 
 - 代码仓库：https://github.com/longyvyuan9103-lab/ApexRadioMobile
-- 线上地址：http://43.136.35.84/wcnw/
+- 线上地址：http://43.136.35.84/
 - 方法论仓库：https://github.com/longyvyuan9103-lab/ai-delivery-playbook
 - 我的主页：https://github.com/longyvyuan9103-lab
 
