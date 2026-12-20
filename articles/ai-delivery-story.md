@@ -90,26 +90,26 @@ D-003 里那句话我原样抄在这里：**自审和独立审查均不能替代
 
 线上地址（真在跑，可以直接点）：**http://43.136.35.84/**
 
-![官网首页](https://raw.githubusercontent.com/longyvyuan9103-lab/ApexRadioMobile/main/docs/screenshots/site/07-site-home.png)
 
+![官网首页](https://raw.githubusercontent.com/longyvyuan9103-lab/ApexRadioMobile/main/docs/screenshots/site/07-site-home.png)
 *图 1：官网上线后的首页（真实部署态截图）*
 
-![官网积分榜](https://raw.githubusercontent.com/longyvyuan9103-lab/ApexRadioMobile/main/docs/screenshots/site/08-site-standings.png)
 
+![官网积分榜](https://raw.githubusercontent.com/longyvyuan9103-lab/ApexRadioMobile/main/docs/screenshots/site/08-site-standings.png)
 *图 2：官网积分榜页——数据来自 Jolpica / Ergast 开源接口*
 
-![官网新闻页](https://raw.githubusercontent.com/longyvyuan9103-lab/ApexRadioMobile/main/docs/screenshots/site/09-site-news.png)
 
+![官网新闻页](https://raw.githubusercontent.com/longyvyuan9103-lab/ApexRadioMobile/main/docs/screenshots/site/09-site-news.png)
 *图 3：官网新闻页——外部快讯由人工校译或机器翻译，逐条标注来源*
 
 App 侧（模拟器截图）：
 
-![App 首页](https://raw.githubusercontent.com/longyvyuan9103-lab/ApexRadioMobile/main/docs/screenshots/01-home.png)
 
+![App 首页](https://raw.githubusercontent.com/longyvyuan9103-lab/ApexRadioMobile/main/docs/screenshots/01-home.png)
 *图 4：App 首页*
 
-![历年赛季（本地 F1DB，断网可查）](https://raw.githubusercontent.com/longyvyuan9103-lab/ApexRadioMobile/main/docs/screenshots/05-archive-f1db.png)
 
+![历年赛季（本地 F1DB，断网可查）](https://raw.githubusercontent.com/longyvyuan9103-lab/ApexRadioMobile/main/docs/screenshots/05-archive-f1db.png)
 *图 5：历年赛季（本地 F1DB，断网可查）*
 
 这五件套最大的好处不是快，是**任何结论都能追溯到证据**：改了什么、为什么改、谁验证的、测没测过，都能指回一个文件。
@@ -134,7 +134,7 @@ App 侧（模拟器截图）：
 
 上线后我又按真实用户路径走了一轮，又改出来 6 处。其中两处特别典型：
 
-- **页脚直接印着学号和姓名**。这一处改成了"查看开发者信息"入口 + 弹窗。代价是 WAR 要重新构建、三个提交包和封存包全得重打。
+- **页脚原本直接印着我的学号和姓名**。这一处改成了"查看开发者信息"入口 + 弹窗。代价是 WAR 要重新构建、三个提交包和封存包全得重打。
 - **下载链接漏了上下文路径**，直接 404。下载按钮还分了未登录 / 已登录两种状态——未登录显示"登录后下载"，登录后点开才展开二维码和直接下载两条路径。中间还修掉一个自己写的 CSS 覆盖了浏览器 `details` 默认隐藏规则、导致二维码一直外露的缺陷。
 
 改版前后一共重打了 6 次 WAR，每次都有新的 SHA-256 可以核验。
