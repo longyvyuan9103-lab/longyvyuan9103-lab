@@ -5,6 +5,8 @@
 
 > **学生实验项目**：最早只是想自己做出来，看看上线会是什么样。没有商业目标，网站跑在 1 个月 0 元的试用机上。
 
+在线浏览版（GitHub Pages）：https://longyvyuan9103-lab.github.io/longyvyuan9103-lab/
+
 ---
 
 ## 30 秒认识我
@@ -61,6 +63,7 @@
   三次把自己打脸的翻车现场（一条结论被自己的复核推翻 / 交付物看着更好其实交不出去 / 文档里的"全通过"是上一个时点的），
   以及我最后靠"决策记录 · 代理协作 · 契约冻结 · 三级验证 · 口径纪律"五件套稳住交付的方法。
   - 全文也可在仓库内直接看：`articles/ai-delivery-story.md`
+  - **网页阅读版**：[https://longyvyuan9103-lab.github.io/longyvyuan9103-lab/articles/ai-delivery-story.html](https://longyvyuan9103-lab.github.io/longyvyuan9103-lab/articles/ai-delivery-story.html)
   - **性质说明**：这是我自己的**项目复盘文章**，正文由 AI 协助撰写、事实与数字由我逐条核对；不是媒体报道，也不是任何机构的背书。
   - **掘金首发**：[https://juejin.cn/post/7721187953233854518](https://juejin.cn/post/7721187953233854518) —— 2026-12-20 发布
   - 文中配图含**官网真实部署态截图**（首页 / 积分榜 / 新闻页）与 App 模拟器截图，可与线上站点逐处对照。
