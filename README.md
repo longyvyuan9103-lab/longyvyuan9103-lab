@@ -42,7 +42,7 @@
 | 代码量 | `lib/` 126 个 Dart 文件 · 26,296 行；`test/` + `integration_test/` 68 个文件 · 12,035 行 |
 | 自动化测试 | **356 个用例全部通过**（`flutter test` 实跑 22 秒） |
 | 数据模块 | 6 个：jolpica / openf1 / f1official / formula1 官网 / autosport + 本地 F1DB 离线库 |
-| Release 包 | 106,833,900 字节，正式签名 `CN=Apex Radio`，安装包见 [Releases v1.0.0](https://github.com/longyvyuan9103-lab/ApexRadioMobile/releases/tag/v1.0.0)；**已在 Android 真机与鸿蒙 4.2 真机完成安装、启动、主要页面与离线历年数据验证** |
+| Release 包 | 106,833,900 字节，正式签名 `CN=Apex Radio`，安装包见 [Releases v1.0.0](https://github.com/longyvyuan9103-lab/ApexRadioMobile/releases/tag/v1.0.0)；**已在 Android 真机与鸿蒙 4.2 真机完成安装、启动、主要页面、离线历年数据与精确闹钟/通知系统弹窗交互验证** |
 | 许可证 | MIT |
 
 ### 围场内外 官网 · 关键数字
@@ -88,4 +88,4 @@
 以上项目的**代码主体由大语言模型生成**。本人负责产品定义、代理协作规则、验收口径与交付把关，并如实标注尚未验证的部分。
 这是"如何把 AI 变成可交付系统"的一次实践，**不是**独立专业工程、安全、法律或财务意见。
 
-已在 Android 与鸿蒙 4.2 真机完成安装、启动、主要页面与离线历年数据验证；iOS 未支持、部分真实链路尚未完成 —— 边界都写在各自仓库的 README 里。
+已在 Android 与鸿蒙 4.2 真机完成安装、启动、主要页面、离线历年数据与精确闹钟/通知系统弹窗交互验证；iOS 未支持、部分真实链路尚未完成 —— 边界都写在各自仓库的 README 里。
