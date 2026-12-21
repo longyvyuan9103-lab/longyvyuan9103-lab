@@ -106,15 +106,17 @@ D-003 里那句话我原样抄在这里：**自审和独立审查均不能替代
 ![官网新闻页](https://raw.githubusercontent.com/longyvyuan9103-lab/ApexRadioMobile/main/docs/screenshots/site/09-site-news.png)
 *图 3：官网新闻页——外部快讯由人工校译或机器翻译，逐条标注来源*
 
-App 侧（模拟器截图）：
+App 侧（真机截图，拍摄于 2026-12-06）：
+
+> 图 4、图 5 是真机截屏，取自 Android 与鸿蒙 4.2 两台真机同一批采集（未逐张标注来源设备）；该批截图对应**早于 v1.0.0 发布包**的构建，仅作界面与数据呈现的证据。
 
 
-![App 首页](https://raw.githubusercontent.com/longyvyuan9103-lab/ApexRadioMobile/main/docs/screenshots/01-home.png)
-*图 4：App 首页*
+![App 首页（真机）](https://raw.githubusercontent.com/longyvyuan9103-lab/ApexRadioMobile/main/docs/screenshots/real-device/01-home.jpg)
+*图 4：App 首页（真机截图）*
 
 
-![历年赛季（本地 F1DB，断网可查）](https://raw.githubusercontent.com/longyvyuan9103-lab/ApexRadioMobile/main/docs/screenshots/05-archive-f1db.png)
-*图 5：历年赛季（本地 F1DB，断网可查）*
+![历年赛季（本地 F1DB，断网可查，真机）](https://raw.githubusercontent.com/longyvyuan9103-lab/ApexRadioMobile/main/docs/screenshots/real-device/17-archive-2023-season.jpg)
+*图 5：历年赛季（本地 F1DB，断网可查，真机截图）*
 
 这五件套最大的好处不是快，是**任何结论都能追溯到证据**：改了什么、为什么改、谁验证的、测没测过，都能指回一个文件。
 

@@ -66,7 +66,7 @@
   - **网页阅读版**：[https://longyvyuan9103-lab.github.io/longyvyuan9103-lab/articles/ai-delivery-story.html](https://longyvyuan9103-lab.github.io/longyvyuan9103-lab/articles/ai-delivery-story.html)
   - **性质说明**：这是我自己的**项目复盘文章**，正文由 AI 协助撰写、事实与数字由我逐条核对；不是媒体报道，也不是任何机构的背书。
   - **掘金首发**：[https://juejin.cn/post/7721187953233854518](https://juejin.cn/post/7721187953233854518) —— 2026-12-20 发布
-  - 文中配图含**官网真实部署态截图**（首页 / 积分榜 / 新闻页）与 App 模拟器截图，可与线上站点逐处对照。
+  - 文中配图含**官网真实部署态截图**（首页 / 积分榜 / 新闻页）与 App 真机截图，可与线上站点逐处对照。
 
 ## 工具箱
 
